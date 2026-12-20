@@ -26,8 +26,8 @@ Clock::duration dijkstra(const vector<vector<pair<int, int>>> &graph, const int 
                             // где q[i] == '0' информирует,
                             // что вершина с индексом i не посещена,
                             // а q[i] == '1', что посещена. 
-    int i{}, v{}, u{}, w_vu{};
-    size_t j{}, adj_count{};  // переменная adj_count — количество смежных вершин
+    int i{}, v{}, u{}, w_vu{}, j{}, adj_count{}; 
+    // переменная adj_count — количество смежных вершин
     t1 = Clock::now();
     for(; i<n; ++i){
         v = -1;
@@ -37,7 +37,7 @@ Clock::duration dijkstra(const vector<vector<pair<int, int>>> &graph, const int 
         }
         q[v] = '1';
         adj_count = graph[v].size();
-        for(j=0ull; j<adj_count; ++j){
+        for(j=0; j<adj_count; ++j){
             u = graph[v][j].first;
             w_vu = graph[v][j].second;
             if(q[u]=='0' && d[u] > d[v]+w_vu){
@@ -69,11 +69,10 @@ Clock::duration bellman_ford(const vector<Edge> &edges, const int &n, const int 
     vector<int> d(n, INF);
     d[s] = 0;
     vector<int> p(n, -1);   // -1 означает, что у вершины нет предка.
-    int i{}, u{}, v{}, w_uv{};
-    size_t j{}, m = edges.size();  // переменная adj_count — количество смежных вершин
+    int i{}, u{}, v{}, w_uv{}, j{}, m = edges.size();
     t1 = Clock::now();
     for(; i<n-1; ++i){
-        for(j=0ull; j<m; ++j){
+        for(j=0; j<m; ++j){
             u = edges[j].u;
             v = edges[j].v;
             w_uv = edges[j].w_uv;
@@ -83,7 +82,7 @@ Clock::duration bellman_ford(const vector<Edge> &edges, const int &n, const int 
             }
         }
     }
-    for(j=0ull; j<m; ++j){
+    for(j=0; j<m; ++j){
         u = edges[j].u;
         v = edges[j].v;
         w_uv = edges[j].w_uv;
